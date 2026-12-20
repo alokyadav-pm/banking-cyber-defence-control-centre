@@ -66,10 +66,10 @@
     <div class="card">
       <div class="kpi-label">Mapped Regulatory & Security Frameworks</div>
       <ul class="reg">
-        <li><span>RBI Digital Payment Security Directions 2026</span><span class="pill ok">MAPPED</span></li>
-        <li><span>RBI Cybersecurity & Tech Risk 2026</span><span class="pill ok">MAPPED</span></li>
+        <li><span>RBI Master Direction on Digital Payment Security Controls (RBI/2020-21/74)</span><span class="pill ok">MAPPED</span></li>
+        <li><span>RBI Cyber Security Framework in Banks & IT Governance Directions</span><span class="pill ok">MAPPED</span></li>
         <li><span>NPCI UPI API Velocity & TPS Governor</span><span class="pill ok">MAPPED</span></li>
-        <li><span>EU DORA (4h Major ICT Incident SLA)</span><span class="pill ok">MAPPED</span></li>
+        <li><span>EU DORA (Reg. 2025/301: 4h from classification / &le;24h awareness · 72h intermediate · 1mo final)</span><span class="pill ok">MAPPED</span></li>
         <li><span>OpenID FAPI 2.0 (mTLS / DPoP + PKCE)</span><span class="pill ok">MAPPED</span></li>
         <li><span>OWASP API Security Top 10 (2023)</span><span class="pill ok">MAPPED</span></li>
         <li><span>NIST CSF 2.0 (Govern → Recover)</span><span class="pill ok">MAPPED</span></li>
@@ -131,7 +131,7 @@ const SCENARIOS = {
     }
   },
   soc_p1: {
-    posture: ["100 / 100", "ok"], mule: ["CRITICAL", "crit"], app: ["FROZEN", "crit"], soc: ["P1 · 4h DORA SLA", "crit"],
+    posture: ["100 / 100", "ok"], mule: ["CRITICAL", "crit"], app: ["FROZEN", "crit"], soc: ["P1 · 4h Classify / 24h Aware", "crit"],
     json: {
       endpoint: "POST /v1/soc/correlate",
       incident_id: "SOC-7F9A21C0",
