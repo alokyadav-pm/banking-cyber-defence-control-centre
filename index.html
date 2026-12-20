@@ -79,6 +79,73 @@
 
   <footer>Built by Alok Kumar Yadav · 100% synthetic personal financial-infrastructure & cybersecurity reference lab (not formal regulatory certification).</footer>
 </div>
+
+<section id="regulatory-reference-matrix" style="max-width:1100px;margin:28px auto 0;padding:20px 22px;background:#0f172a;border:1px solid #1e293b;border-radius:12px;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
+  <h2 style="margin:0 0 6px;font-size:16px;font-weight:700;color:#f8fafc;">Regulatory &amp; Standards Reference Matrix</h2>
+  <p style="margin:0 0 14px;font-size:12.5px;color:#94a3b8;">Exact public standards mapped to the synthetic controls modeled in this simulator (for educational and portfolio demonstration only; not legal or compliance advice).</p>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+      <thead>
+        <tr style="border-bottom:1px solid #334155;color:#94a3b8;">
+          <th style="padding:8px 10px;">Framework</th>
+          <th style="padding:8px 10px;">Official Citation / Version</th>
+          <th style="padding:8px 10px;">Modeled Control</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #1e293b;">
+          <td style="padding:8px 10px;font-weight:600;color:#38bdf8;">RBI Digital Payments</td>
+          <td style="padding:8px 10px;">Master Direction on Digital Payment Security Controls (<code>RBI/2020-21/74</code>, Feb 2021)</td>
+          <td style="padding:8px 10px;">Velocity limits, device-binding checks &amp; real-time transaction monitoring</td>
+        </tr>
+        <tr style="border-bottom:1px solid #1e293b;">
+          <td style="padding:8px 10px;font-weight:600;color:#38bdf8;">RBI Cyber &amp; IT Governance</td>
+          <td style="padding:8px 10px;">Cyber Security Framework in Banks (<code>DBS.CO/CSITE/BC.11/33.01.001/2015-16</code>) &amp; IT Governance Directions (<code>RBI/DoS/2023-24/107</code>)</td>
+          <td style="padding:8px 10px;">SOC triage, automated containment &amp; tamper-evident audit logging</td>
+        </tr>
+        <tr style="border-bottom:1px solid #1e293b;">
+          <td style="padding:8px 10px;font-weight:600;color:#38bdf8;">NPCI UPI</td>
+          <td style="padding:8px 10px;">NPCI UPI Procedural Guidelines &amp; Technical Specifications (Velocity / TPS Controls)</td>
+          <td style="padding:8px 10px;">Per-VPA TPS governor, mule-graph fan-in detection &amp; cooling-off holds</td>
+        </tr>
+        <tr style="border-bottom:1px solid #1e293b;">
+          <td style="padding:8px 10px;font-weight:600;color:#38bdf8;">EU DORA</td>
+          <td style="padding:8px 10px;">Regulation (EU) 2022/2554 &amp; Delegated Regulation (EU) 2025/301 (Art. 5)</td>
+          <td style="padding:8px 10px;">Major ICT incident classification; 4h initial (&le;24h awareness), 72h intermediate &amp; 1-month final timers</td>
+        </tr>
+        <tr style="border-bottom:1px solid #1e293b;">
+          <td style="padding:8px 10px;font-weight:600;color:#38bdf8;">OpenID FAPI 2.0</td>
+          <td style="padding:8px 10px;">OpenID Financial-grade API (FAPI) 2.0 Security Profile</td>
+          <td style="padding:8px 10px;">mTLS / DPoP sender-constrained tokens, PAR &amp; PKCE verification</td>
+        </tr>
+        <tr style="border-bottom:1px solid #1e293b;">
+          <td style="padding:8px 10px;font-weight:600;color:#38bdf8;">OWASP API Top 10</td>
+          <td style="padding:8px 10px;">OWASP API Security Top 10 (2023) — API1 (BOLA), API2 (Broken Auth), API4 (Resource Consumption)</td>
+          <td style="padding:8px 10px;">Object-level authorization checks, token binding &amp; rate limiting</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px;font-weight:600;color:#38bdf8;">NIST CSF 2.0</td>
+          <td style="padding:8px 10px;">NIST Cybersecurity Framework 2.0 (Feb 2024) — Govern, Protect, Detect, Respond</td>
+          <td style="padding:8px 10px;">Risk-tier policy governance, anomaly detection &amp; incident playbooks</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer id="deployment-provenance-footer" style="max-width:1100px;margin:24px auto 32px;padding:14px 18px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;color:#94a3b8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;line-height:1.6;">
+  <div style="display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;">
+    <div><strong style="color:#e2e8f0;">Release:</strong> v2.1.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
+    <div><strong style="color:#e2e8f0;">Execution Mode:</strong> Client-Side Interactive Simulation (12/12 FastAPI Backend CI Verified)</div>
+    <div><strong style="color:#e2e8f0;">Dataset / Scope:</strong> Synthetic UPI/SEPA Mule-Graph, APP Scam & FAPI 2.0 Scenarios</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="https://github.com/alokyadav-pm/banking-cyber-defence-control-centre" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">Source Code</a>
+      <a href="https://github.com/alokyadav-pm/banking-cyber-defence-control-centre/actions/workflows/cyber-ci.yml" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">CI Workflow</a>
+      <a href="https://github.com/alokyadav-pm/banking-cyber-defence-control-centre/blob/main/docs/CONTRIBUTION_AND_APPROACH.md" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">Scope &amp; Limitations</a>
+    </div>
+  </div>
+</footer>
+
 <script>
 const SCENARIOS = {
   fapi_fail: {
