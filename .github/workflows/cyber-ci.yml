@@ -1,0 +1,17 @@
+name: Banking Cyber Defence CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  verify-cyber-control-centre:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+      - name: Run 12 FastAPI FAPI 2.0, Mule-Graph, APP Scam & SOC Tests
+        run: python -m pytest -v tests/test_cyber_control_centre.py

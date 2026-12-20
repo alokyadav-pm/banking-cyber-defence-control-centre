@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Banking Cyber Defence, FAPI 2.0 & Mule-Fraud Control Centre</title>
+<style>
+  :root { --bg:#0b1117; --card:#121b26; --border:#223042; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --crit:#ef4444; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px; }
+  h1 { margin:0; font-size:24px; letter-spacing:-0.3px; }
+  .sub { color:var(--muted); font-size:14px; margin-top:4px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:rgba(56,189,248,0.12); color:var(--accent); border:1px solid rgba(56,189,248,0.3); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .kpi-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.6px; }
+  .kpi-val { font-size:26px; font-weight:700; margin-top:6px; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .crit { color:var(--crit); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+  button { background:#182433; color:var(--text); border:1px solid var(--border); padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; transition:all 0.15s; }
+  button:hover { border-color:var(--accent); background:#1e2e42; }
+  button.active { border-color:var(--accent); background:rgba(56,189,248,0.16); color:#fff; }
+  .panel { display:grid; grid-template-columns:1.2fr 1fr; gap:16px; }
+  @media (max-width:860px) { .panel { grid-template-columns:1fr; } }
+  pre { background:#080d12; border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; font-size:12.5px; color:#c9d6e3; margin:0; max-height:360px; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:700; margin-right:6px; }
+  .pill.crit { background:rgba(239,68,68,0.16); color:var(--crit); }
+  .pill.warn { background:rgba(245,158,11,0.16); color:var(--warn); }
+  .pill.ok { background:rgba(34,197,94,0.16); color:var(--ok); }
+  ul.reg { list-style:none; padding:0; margin:10px 0 0; font-size:13px; }
+  ul.reg li { padding:8px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:10px; }
+  footer { margin-top:28px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Global & Indian Banking Cyber Defence Control Centre</h1>
+      <div class="sub">Interactive Simulator: FAPI 2.0 / OWASP API Gate · UPI & SEPA Mule-Graph · APP Scam Cooling-Off · RBI 2026 & EU DORA SOC</div>
+    </div>
+    <span class="badge">100% Synthetic · 12/12 CI-Verified</span>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="kpi-label">API Posture Gate</div><div class="kpi-val" id="k-posture">100 / 100</div></div>
+    <div class="card"><div class="kpi-label">Mule Network Alert</div><div class="kpi-val ok" id="k-mule">LOW</div></div>
+    <div class="card"><div class="kpi-label">APP Scam Action</div><div class="kpi-val ok" id="k-app">ALLOW</div></div>
+    <div class="card"><div class="kpi-label">SOC Incident SLA</div><div class="kpi-val ok" id="k-soc">NO ACTIVE P1</div></div>
+  </div>
+
+  <div class="actions">
+    <button class="active" onclick="runScenario('fapi_fail', this)">1. Audit Misconfigured UPI Partner API (FAPI 2.0 / OWASP)</button>
+    <button onclick="runScenario('mule_ring', this)">2. Detect UPI Mule Fan-In & Circular Ring</button>
+    <button onclick="runScenario('app_scam', this)">3. Trigger APP Scam Cooling-Off Hold</button>
+    <button onclick="runScenario('soc_p1', this)">4. Correlate Login + API Abuse + Payout (P1 DORA/RBI)</button>
+  </div>
+
+  <div class="panel">
+    <div class="card">
+      <div class="kpi-label" style="margin-bottom:8px;">Live Control Plane Decision Payload (Simulated FastAPI Output)</div>
+      <pre id="output"></pre>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Mapped Regulatory & Security Frameworks</div>
+      <ul class="reg">
+        <li><span>RBI Digital Payment Security Directions 2026</span><span class="pill ok">MAPPED</span></li>
+        <li><span>RBI Cybersecurity & Tech Risk 2026</span><span class="pill ok">MAPPED</span></li>
+        <li><span>NPCI UPI API Velocity & TPS Governor</span><span class="pill ok">MAPPED</span></li>
+        <li><span>EU DORA (4h Major ICT Incident SLA)</span><span class="pill ok">MAPPED</span></li>
+        <li><span>OpenID FAPI 2.0 (mTLS / DPoP + PKCE)</span><span class="pill ok">MAPPED</span></li>
+        <li><span>OWASP API Security Top 10 (2023)</span><span class="pill ok">MAPPED</span></li>
+        <li><span>NIST CSF 2.0 (Govern → Recover)</span><span class="pill ok">MAPPED</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>Built by Alok Kumar Yadav · 100% synthetic personal financial-infrastructure & cybersecurity reference lab (not formal regulatory certification).</footer>
+</div>
+<script>
+const SCENARIOS = {
+  fapi_fail: {
+    posture: ["20 / 100", "crit"], mule: ["LOW", "ok"], app: ["ALLOW", "ok"], soc: ["GATE BLOCKED", "warn"],
+    json: {
+      endpoint: "POST /v1/security/api-posture",
+      api_name: "legacy-upi-partner-api",
+      posture_score: 20,
+      gate_decision: "BLOCK_DEPLOYMENT",
+      findings: [
+        { control_id: "FAPI2-01", severity: "CRITICAL", issue: "Bearer tokens are not sender-constrained (mTLS/DPoP missing)." },
+        { control_id: "OWASP-API1", severity: "CRITICAL", issue: "Account/consent endpoints lack object-level BOLA ownership checks." },
+        { control_id: "NPCI-TPS-01", severity: "HIGH", issue: "Unbounded API TPS governor (configured=0)." },
+        { control_id: "PKI-EXP-01", severity: "HIGH", issue: "TLS/mTLS certificate expires in 5 days." }
+      ]
+    }
+  },
+  mule_ring: {
+    posture: ["100 / 100", "ok"], mule: ["CRITICAL", "crit"], app: ["STEP-UP", "warn"], soc: ["P2 TRIAGE", "warn"],
+    json: {
+      endpoint: "POST /v1/fraud/mule-network",
+      network_alert_level: "CRITICAL",
+      suspect_mule_accounts: [{
+        account_id: "MULE-HUB-9",
+        mule_risk_score: 80,
+        fan_in_count: 3,
+        passthrough_ratio: 0.96,
+        explainable_reasons: [
+          "High fan-in aggregation (3 distinct senders)",
+          "Rapid pass-through layering (out/in ratio=0.96)"
+        ]
+      }],
+      circular_layering_rings: [["SHELL-A", "SHELL-B", "SHELL-C", "SHELL-A"]]
+    }
+  },
+  app_scam: {
+    posture: ["100 / 100", "ok"], mule: ["LOW", "ok"], app: ["HOLD + CALLBACK", "crit"], soc: ["CUSTOMER ALERT", "warn"],
+    json: {
+      endpoint: "POST /v1/fraud/app-scam-score",
+      tx_id: "UPI-9901",
+      rail: "UPI",
+      app_scam_score: 100,
+      recommended_action: "HOLD_FOR_COOLING_OFF_AND_CALLBACK",
+      explainable_signals: [
+        "First-time payee/beneficiary with no prior transfer history",
+        "Transfer amount is 31.7x customer baseline average",
+        "Active call/screen-share social-engineering telemetry detected",
+        "High burst velocity (4 transfers in 10 minutes)"
+      ]
+    }
+  },
+  soc_p1: {
+    posture: ["100 / 100", "ok"], mule: ["CRITICAL", "crit"], app: ["FROZEN", "crit"], soc: ["P1 · 4h DORA SLA", "crit"],
+    json: {
+      endpoint: "POST /v1/soc/correlate",
+      incident_id: "SOC-7F9A21C0",
+      account_id: "ACCT-IN-90421",
+      severity: "P1_CRITICAL",
+      regulatory_sla_hours: 4,
+      containment_action: "AUTO_REVOKE_TOKENS_AND_FREEZE_OUTBOUND_RAIL",
+      kill_chain: [
+        "1. Suspicious Login (Impossible Travel / New Device)",
+        "2. API Abuse (Token Replay / TPS Spike / Scope Probe)",
+        "3. High-Risk Outbound Payment (Mule / APP Scam Signal)"
+      ],
+      audit_chain_intact: true
+    }
+  }
+};
+function setKpi(id, [val, cls]) { const el = document.getElementById(id); el.textContent = val; el.className = "kpi-val " + cls; }
+function runScenario(key, btn) {
+  document.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const s = SCENARIOS[key];
+  setKpi("k-posture", s.posture); setKpi("k-mule", s.mule); setKpi("k-app", s.app); setKpi("k-soc", s.soc);
+  document.getElementById("output").textContent = JSON.stringify(s.json, null, 2);
+}
+runScenario("fapi_fail");
+</script>
+</body>
+</html>
