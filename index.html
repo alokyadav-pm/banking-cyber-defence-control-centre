@@ -35,11 +35,13 @@
 </style>
 </head>
 <body>
+<nav id="portfolio-nav" style="max-width:1100px;margin:12px auto 0;padding:8px 14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;"><a href="https://alokyadav-pm.github.io/agentic-payment-orchestration-control-plane/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">RailPilot</a><a href="https://alokyadav-pm.github.io/ai-eval-gate-starter/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">AI Eval Gate</a><a href="https://alokyadav-pm.github.io/ai-unit-economics-model/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">AI Unit Economics</a><a href="https://alokyadav-pm.github.io/mcp-agent-boundary-lab/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">MCP Governance</a><a href="https://alokyadav-pm.github.io/banking-cyber-defence-control-centre/" style="padding:5px 10px;border-radius:6px;background:#1e3a8a;color:#f8fafc;font-weight:600;text-decoration:none;border:1px solid #3b82f6;">Banking Cyber Defence</a><a href="https://alokyadav-pm.github.io/sdd-api-uat-blueprint/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">SDD & UAT</a><a href="https://github.com/alokyadav-pm" target="_blank" rel="noopener" style="padding:5px 10px;border-radius:6px;color:#38bdf8;text-decoration:none;margin-left:auto;">GitHub Profile &#8599;</a></nav>
+
 <div class="wrap">
   <header>
     <div>
       <h1>Global & Indian Banking Cyber Defence Control Centre</h1>
-      <div class="sub">Interactive Simulator: FAPI 2.0 / OWASP API Gate · UPI & SEPA Mule-Graph · APP Scam Cooling-Off · RBI 2026 & EU DORA SOC</div>
+      <div class="sub">Interactive Simulator: FAPI 2.0 / OWASP API Gate · UPI & SEPA Mule-Graph · APP Scam Cooling-Off · RBI (RBI/2020-21/74) &amp; EU DORA (Reg. 2025/301) SOC</div>
     </div>
     <span class="badge">100% Synthetic · 12/12 CI-Verified</span>
   </header>
@@ -60,6 +62,7 @@
 
   <div class="panel">
     <div class="card">
+      <div id="execSummary" style="margin-bottom:12px;padding:12px 14px;background:#0b1120;border:1px solid #334155;border-radius:8px;font-size:12.5px;line-height:1.55;"></div>
       <div class="kpi-label" style="margin-bottom:8px;">Live Control Plane Decision Payload (Simulated FastAPI Output)</div>
       <pre id="output"></pre>
     </div>
@@ -135,7 +138,7 @@
 
 <footer id="deployment-provenance-footer" style="max-width:1100px;margin:24px auto 32px;padding:14px 18px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;color:#94a3b8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;line-height:1.6;">
   <div style="display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;">
-    <div><strong style="color:#e2e8f0;">Release:</strong> v2.1.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
+    <div><strong style="color:#e2e8f0;">Release:</strong> v2.2.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
     <div><strong style="color:#e2e8f0;">Execution Mode:</strong> Client-Side Interactive Simulation (12/12 FastAPI Backend CI Verified)</div>
     <div><strong style="color:#e2e8f0;">Dataset / Scope:</strong> Synthetic UPI/SEPA Mule-Graph, APP Scam & FAPI 2.0 Scenarios</div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;">
@@ -221,6 +224,16 @@ function runScenario(key, btn) {
   if (btn) btn.classList.add("active");
   const s = SCENARIOS[key];
   setKpi("k-posture", s.posture); setKpi("k-mule", s.mule); setKpi("k-app", s.app); setKpi("k-soc", s.soc);
+  const EXEC = {
+    fapi_fail: { name:"Partner API Readiness Audit (FAPI 2.0 / OWASP)", decision:"BLOCKED — Deploy Gate Failed", reason:"API Posture 20/100 (mTLS/DPoP & PKCE missing)", owner:"Platform Security", next:"Remediate FAPI 2.0 controls & re-run CI gate" },
+    mule_ring: { name:"UPI Mule Fan-In & Circular Ring", decision:"FROZEN — Account & Beneficiary Hold", reason:"Circular mule velocity & fan-in threshold breached", owner:"Fraud Operations & NPCI Liaison", next:"Escalate STR case & freeze beneficiary VPA" },
+    app_scam: { name:"Authorized Push Payment (APP) Scam Defense", decision:"COOLING-OFF HOLD (120s)", reason:"First-time high-value beneficiary + screen-share signal", owner:"Digital Payments Risk", next:"Trigger step-up verification & customer warning" },
+    soc_p1: { name:"Correlated Login + API Abuse + Payout (P1)", decision:"P1 CONTAINMENT ACTIVE", reason:"Multi-stage account takeover & automated payout attempt", owner:"24x7 Banking SOC", next:"Revoke tokens, isolate session & start EU DORA 4h/24h timer" }
+  }[key];
+  document.getElementById("execSummary").innerHTML = `<strong style="color:#f8fafc;">Consolidated Scenario Decision:</strong> <span style="color:#38bdf8;font-weight:700;">${EXEC.decision}</span><br/>` +
+    `<span style="color:#cbd5e1;"><strong>Selected Scenario:</strong> ${EXEC.name} &middot; <strong>Reason:</strong> ${EXEC.reason}<br/>` +
+    `<strong>Owner Team:</strong> ${EXEC.owner} &middot; <strong>Next Action:</strong> ${EXEC.next}<br/>` +
+    `<span style="color:#94a3b8;">Note: Other KPI cards outside the selected scenario reflect baseline/not-evaluated state.</span></span>`;
   document.getElementById("output").textContent = JSON.stringify(s.json, null, 2);
 }
 runScenario("fapi_fail");
